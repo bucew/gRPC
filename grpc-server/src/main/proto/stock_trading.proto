@@ -1,0 +1,28 @@
+
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.bogojev.grpc";
+option java_outer_classname = "StockTradingProto";
+
+
+service StockTradingService {
+  rpc getStockPrice(StockRequest) returns (StockResponse);
+  rpc subscribeStock(StockRequest) returns (stream StockResponse);
+  rpc clientStreaming(stream StockPriceUpdateRequest) returns (StockResponse);
+}
+
+message StockRequest {
+  string stockSymbol=1;
+}
+
+message StockResponse{
+  string stockSymbol=1;
+  double price=2;
+  string timestamp=3;
+}
+
+message StockPriceUpdateRequest {
+  string stockSymbol=1;
+  double price=2;
+}

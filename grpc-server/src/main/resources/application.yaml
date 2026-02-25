@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: grpc-server
+  datasource:
+    url: jdbc:postgresql://localhost:5432/demo
+    username: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  grpc:
+    server:
+      port: 9090
+      reflection:
+        enabled: true
